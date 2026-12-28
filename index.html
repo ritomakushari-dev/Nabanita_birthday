@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World of Nabanita</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #faf7f0;
+  color: #66543e;
+  text-align: center;
+}
+
+section {
+  min-height: 100vh;
+  padding: 55px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hidden { display: none !important; }
+
+h1 {
+  color: #b18a4b;
+  font-size: clamp(32px, 8vw, 48px);
+  font-weight: normal;
+}
+
+h2 { color: #b18a4b; }
+
+p {
+  line-height: 1.8;
+  max-width: 500px;
+}
+
+button {
+  background: #b18a4b;
+  color: white;
+  border: none;
+  padding: 15px 27px;
+  border-radius: 30px;
+  font-size: 15px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+button:active { transform: scale(.96); }
+
+button.secondary {
+  background: #e9dfcd;
+  color: #705a39;
+}
+
+.ornament {
+  color: #c9a66a;
+  font-size: 27px;
+  letter-spacing: 10px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e7d8bb;
+  border-radius: 18px;
+  padding: 22px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 8px 30px #9d83501a;
+}
+
+#videoPlayer {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 14px;
+  background: #222;
+  margin-top: 18px;
+}
+
+.progress {
+  width: 100%;
+  max-width: 480px;
+  height: 5px;
+  background: #eadfc9;
+  border-radius: 10px;
+  margin: 15px;
+  overflow: hidden;
+}
+
+#progressBar {
+  width: 0%;
+  height: 100%;
+  background: #b18a4b;
+}
+
+.cake {
+  position: relative;
+  width: 220px;
+  height: 175px;
+  margin: 45px auto 15px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+.plate {
+  position: absolute;
+  bottom: 0;
+  width: 220px;
+  height: 17px;
+  background: #d5bd91;
+  border-radius: 50%;
+}
+
+.cakeBody {
+  position: absolute;
+  bottom: 13px;
+  left: 25px;
+  width: 170px;
+  height: 85px;
+  background: #d8b98d;
+  border-radius: 12px 12px 18px 18px;
+}
+
+.icing {
+  position: absolute;
+  bottom: 75px;
+  left: 25px;
+  width: 170px;
+  height: 30px;
+  background: #fff4df;
+  border-radius: 50%;
+}
+
+.candle {
+  position: absolute;
+  bottom: 105px;
+  left: 102px;
+  width: 12px;
+  height: 45px;
+  background: repeating-linear-gradient(
+    45deg, #fff 0 5px, #d6ad6b 5px 10px
+  );
+  border-radius: 3px;
+}
+
+.flame {
+  position: absolute;
+  bottom: 151px;
+  left: 102px;
+  width: 13px;
+  height: 21px;
+  background: #ffb72f;
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: 0 0 20px #ffb72f;
+  animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: scale(1) rotate(-5deg); }
+  to { transform: scale(1.15) rotate(5deg); }
+}
+
+#finalMessage {
+  color: #b18a4b;
+  font-size: 30px;
+}
+
+.gallery img {
+  width: 100%;
+  max-width: 220px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 8px;
+}
+
+footer {
+  color: #a48a63;
+  font-size: 13px;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<section id="welcome">
+  <div class="ornament">✧ ❀ ✧</div>
+  <p>A SPECIAL SURPRISE FOR</p>
+  <h1>Dear Nabanita...</h1>
+  <p>Someone has gathered a little world of love just for you.</p>
+  <button onclick="startSurprise()">OPEN YOUR SURPRISE ♡</button>
+  <p>Made with love, just for you.</p>
+</section>
+
+<!-- FAMILY VIDEOS -->
+<section id="videos" class="hidden">
+  <div class="ornament">✧</div>
+  <p>A LITTLE LOVE FROM YOUR FAMILY</p>
+  <h1>Messages For You</h1>
+
+  <div class="card">
+    <h2 id="personName">A Special Wish</h2>
+    <video id="videoPlayer" controls playsinline></video>
+    <div class="progress">
+      <div id="progressBar"></div>
+    </div>
+    <p id="videoCount">Video 1 of 12</p>
+    <button class="secondary" onclick="nextVideo()">NEXT WISH →</button>
+  </div>
+</section>
+
+<!-- BIRTHDAY CELEBRATION -->
+<section id="celebration" class="hidden">
+  <div class="ornament">✧ ❀ ✧</div>
+  <h1>HAPPY BIRTHDAY!</h1>
+  <p>Today is all about you, Nabanita.</p>
+
+  <div class="cake">
+    <div class="plate"></div>
+    <div class="cakeBody"></div>
+    <div class="icing"></div>
+    <div class="candle"></div>
+    <div class="flame" id="flame"></div>
+  </div>
+
+  <h2>Make A Wish! ✨</h2>
+  <p>Close your eyes, make a wish and blow the candles!</p>
+
+  <button onclick="startMicrophone()">BLOW THE CANDLE 🌬️</button>
+  <button class="secondary" onclick="blowOut()">TAP TO BLOW</button>
+
+  <audio id="birthdaySong" src="music/birthday.mp3"></audio>
+</section>
+
+<!-- FINAL MESSAGE -->
+<section id="final" class="hidden">
+  <div class="ornament">✧ ❀ ✧</div>
+  <h1>Happy Birthday, Nabanita!</h1>
+
+  <div class="card">
+    <p id="finalMessage">May your life always be filled with happiness, love, laughter and beautiful memories.</p>
+    <h2>With Lots of Love ❤️</h2>
+    <p>From your family</p>
+  </div>
+
+  <h2>A Little More Love</h2>
+  <div class="gallery">
+    <!-- Add your photos here later -->
+  </div>
+
+  <h2>A Letter From Your Husband</h2>
+  <div class="card">
+    <p>
+      My Dearest Nabanita,<br><br>
+      May every day bring you happiness,
+      beautiful memories and countless reasons
+      to smile. You deserve all the love in the world.<br><br>
+      Happy Birthday! ❤️<br><br>
+      Forever with love.
+    </p>
+  </div>
+
+  <footer>Made with love, for Nabanita ✨</footer>
+</section>
+
+<script>
+const videoList = [
+  { name: "A Special Wish 1", src: "videos/video1.mp4" },
+  { name: "A Special Wish 2", src: "videos/video2.mp4" },
+  { name: "A Special Wish 3", src: "videos/video3.mp4" },
+  { name: "A Special Wish 4", src: "videos/video4.mp4" },
+  { name: "A Special Wish 5", src: "videos/video5.mp4" },
+  { name: "A Special Wish 6", src: "videos/video6.mp4" },
+  { name: "A Special Wish 7", src: "videos/video7.mp4" },
+  { name: "A Special Wish 8", src: "videos/video8.mp4" },
+  { name: "A Special Wish 9", src: "videos/video9.mp4" },
+  { name: "A Special Wish 10", src: "videos/video10.mp4" },
+  { name: "A Special Wish 11", src: "videos/video11.mp4" },
+  { name: "A Special Wish 12", src: "videos/video12.mp4" }
+];
+
+let currentVideo = 0;
+const player = document.getElementById("videoPlayer");
+
+function show(id) {
+  document.querySelectorAll("section").forEach(s =>
+    s.classList.add("hidden")
+  );
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function startSurprise() {
+  show("videos");
+  playVideo();
+}
+
+function playVideo() {
+  const item = videoList[currentVideo];
+
+  document.getElementById("personName").textContent = item.name;
+  document.getElementById("videoCount").textContent =
+    `Video ${currentVideo + 1} of ${videoList.length}`;
+
+  document.getElementById("progressBar").style.width =
+    ((currentVideo + 1) / videoList.length * 100) + "%";
+
+  player.src = item.src;
+  player.load();
+  player.play().catch(() => {
+    document.getElementById("personName").textContent =
+      item.name + " — Press Play to watch";
+  });
+}
+
+player.addEventListener("ended", nextVideo);
+
+function nextVideo() {
+  if (currentVideo < videoList.length - 1) {
+    currentVideo++;
+    playVideo();
+  } else {
+    player.pause();
+    player.removeAttribute("src");
+    startCelebration();
+  }
+}
+
+function startCelebration() {
+  show("celebration");
+  const song = document.getElementById("birthdaySong");
+  song.currentTime = 0;
+  song.play().catch(() => {});
+}
+
+function blowOut() {
+  document.getElementById("flame").style.display = "none";
+  document.querySelector("#celebration h2").textContent =
+    "Your Wish Has Been Made! ✨";
+
+  const song = document.getElementById("birthdaySong");
+  song.pause();
+
+  show("final");
+}
+
+async function startMicrophone() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: true
+    });
+
+    const audioContext = new AudioContext();
+    const analyser = audioContext.createAnalyser();
+    const source = audioContext.createMediaStreamSource(stream);
+
+    source.connect(analyser);
+    analyser.fftSize = 512;
+
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    let blowing = 0;
+
+    function detectBlow() {
+      analyser.getByteTimeDomainData(data);
+
+      let volume = 0;
+      for (let i = 0; i < data.length; i++) {
+        volume += Math.abs(data[i] - 128);
+      }
+      volume /= data.length;
+
+      if (volume > 17) blowing++;
+      else blowing = 0;
+
+      if (blowing >= 5) {
+        stream.getTracks().forEach(track => track.stop());
+        audioContext.close();
+        blowOut();
+        return;
+      }
+
+      requestAnimationFrame(detectBlow);
+    }
+
+    detectBlow();
+
+  } catch (error) {
+    alert("Microphone unavailable. Please use TAP TO BLOW.");
+  }
+}
+</script>
+
+</body>
+</html>
