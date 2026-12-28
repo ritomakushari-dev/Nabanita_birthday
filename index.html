@@ -6,7 +6,9 @@
 <title>A Little World of Nabanita</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -25,7 +27,9 @@ section {
   justify-content: center;
 }
 
-.hidden { display: none !important; }
+.hidden {
+  display: none !important;
+}
 
 h1 {
   color: #b18a4b;
@@ -33,7 +37,9 @@ h1 {
   font-weight: normal;
 }
 
-h2 { color: #b18a4b; }
+h2 {
+  color: #b18a4b;
+}
 
 p {
   line-height: 1.8;
@@ -51,7 +57,9 @@ button {
   cursor: pointer;
 }
 
-button:active { transform: scale(.96); }
+button:active {
+  transform: scale(.96);
+}
 
 button.secondary {
   background: #e9dfcd;
@@ -74,9 +82,11 @@ button.secondary {
   box-shadow: 0 8px 30px #9d83501a;
 }
 
-#videoPlayer {
+#videoFrame {
   width: 100%;
   max-width: 480px;
+  height: 280px;
+  border: none;
   border-radius: 14px;
   background: #222;
   margin-top: 18px;
@@ -96,6 +106,12 @@ button.secondary {
   width: 0%;
   height: 100%;
   background: #b18a4b;
+  transition: width .4s;
+}
+
+#videoHelp {
+  font-size: 13px;
+  color: #9a8463;
 }
 
 .cake {
@@ -107,8 +123,12 @@ button.secondary {
 }
 
 @keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-13px); }
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-13px);
+  }
 }
 
 .plate {
@@ -147,7 +167,9 @@ button.secondary {
   width: 12px;
   height: 45px;
   background: repeating-linear-gradient(
-    45deg, #fff 0 5px, #d6ad6b 5px 10px
+    45deg,
+    #fff 0 5px,
+    #d6ad6b 5px 10px
   );
   border-radius: 3px;
 }
@@ -165,13 +187,17 @@ button.secondary {
 }
 
 @keyframes flicker {
-  from { transform: scale(1) rotate(-5deg); }
-  to { transform: scale(1.15) rotate(5deg); }
+  from {
+    transform: scale(1) rotate(-5deg);
+  }
+  to {
+    transform: scale(1.15) rotate(5deg);
+  }
 }
 
 #finalMessage {
   color: #b18a4b;
-  font-size: 30px;
+  font-size: 22px;
 }
 
 .gallery img {
@@ -188,245 +214,456 @@ footer {
   font-size: 13px;
   padding: 20px;
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- WELCOME -->
+<!-- WELCOME PAGE -->
+
 <section id="welcome">
+
   <div class="ornament">✧ ❀ ✧</div>
+
   <p>A SPECIAL SURPRISE FOR</p>
+
   <h1>Dear Nabanita...</h1>
-  <p>Someone has gathered a little world of love just for you.</p>
-  <button onclick="startSurprise()">OPEN YOUR SURPRISE ♡</button>
+
+  <p>
+    Someone has gathered a little world
+    of love just for you.
+  </p>
+
+  <button onclick="startSurprise()">
+    OPEN YOUR SURPRISE ♡
+  </button>
+
   <p>Made with love, just for you.</p>
+
 </section>
 
-<!-- FAMILY VIDEOS -->
+
+<!-- FAMILY VIDEO SECTION -->
+
 <section id="videos" class="hidden">
+
   <div class="ornament">✧</div>
+
   <p>A LITTLE LOVE FROM YOUR FAMILY</p>
+
   <h1>Messages For You</h1>
 
   <div class="card">
+
     <h2 id="personName">A Special Wish</h2>
-    <video id="videoPlayer" controls playsinline></video>
+
+    <iframe
+      id="videoFrame"
+      src="about:blank"
+      allow="autoplay; fullscreen"
+      allowfullscreen>
+    </iframe>
+
     <div class="progress">
       <div id="progressBar"></div>
     </div>
-    <p id="videoCount">Video 1 of 12</p>
-    <button class="secondary" onclick="nextVideo()">NEXT WISH →</button>
+
+    <p id="videoCount">Video 1 of 10</p>
+
+    <p id="videoHelp">
+      Enjoy this special message. Press NEXT WISH after watching.
+    </p>
+
+    <button class="secondary" onclick="nextVideo()">
+      NEXT WISH →
+    </button>
+
   </div>
+
 </section>
 
+
 <!-- BIRTHDAY CELEBRATION -->
+
 <section id="celebration" class="hidden">
+
   <div class="ornament">✧ ❀ ✧</div>
+
   <h1>HAPPY BIRTHDAY!</h1>
+
   <p>Today is all about you, Nabanita.</p>
 
   <div class="cake">
+
     <div class="plate"></div>
+
     <div class="cakeBody"></div>
+
     <div class="icing"></div>
+
     <div class="candle"></div>
+
     <div class="flame" id="flame"></div>
+
   </div>
 
-  <h2>Make A Wish! ✨</h2>
-  <p>Close your eyes, make a wish and blow the candles!</p>
+  <h2 id="wishHeading">Make A Wish! ✨</h2>
 
-  <button onclick="startMicrophone()">BLOW THE CANDLE 🌬️</button>
-  <button class="secondary" onclick="blowOut()">TAP TO BLOW</button>
+  <p>
+    Close your eyes, make a wish
+    and blow the candles!
+  </p>
+
+  <button onclick="startMicrophone()">
+    BLOW THE CANDLE 🌬️
+  </button>
+
+  <button class="secondary" onclick="blowOut()">
+    TAP TO BLOW
+  </button>
 
   <audio id="birthdaySong" src="music/birthday.mp3"></audio>
+
 </section>
 
+
 <!-- FINAL MESSAGE -->
+
 <section id="final" class="hidden">
+
   <div class="ornament">✧ ❀ ✧</div>
+
   <h1>Happy Birthday, Nabanita!</h1>
 
   <div class="card">
-    <p id="finalMessage">May your life always be filled with happiness, love, laughter and beautiful memories.</p>
+
+    <p id="finalMessage">
+      May your life always be filled with
+      happiness, love, laughter and
+      beautiful memories.
+    </p>
+
     <h2>With Lots of Love ❤️</h2>
+
     <p>From your family</p>
+
   </div>
 
   <h2>A Little More Love</h2>
+
   <div class="gallery">
-    <!-- Add your photos here later -->
+    <!-- Add family photos here later -->
   </div>
 
   <h2>A Letter From Your Husband</h2>
+
   <div class="card">
+
     <p>
       My Dearest Nabanita,<br><br>
-      May every day bring you happiness,
-      beautiful memories and countless reasons
-      to smile. You deserve all the love in the world.<br><br>
-      Happy Birthday! ❤️<br><br>
-      Forever with love.
+
+      Another beautiful year of your life
+      has begun, and I wish you nothing
+      but endless happiness and peace.
+
+      Your presence makes our world
+      more beautiful. May your smile
+      always remain bright, and may
+      every dream of yours find its way
+      to reality.<br><br>
+
+      Thank you for being you.
+      Thank you for all the love,
+      care and beautiful memories
+      we share together.<br><br>
+
+      Happy Birthday, my dear.
+      May we create countless more
+      beautiful memories together.<br><br>
+
+      Forever with love. ❤️
     </p>
+
   </div>
 
-  <footer>Made with love, for Nabanita ✨</footer>
+  <footer>
+    Made with love, for Nabanita ✨
+  </footer>
+
 </section>
+
 
 <script>
 
+// ALL 10 FAMILY VIDEOS
+
 const videoList = [
+
   {
     name: "A Special Wish BABAAA",
-    src: "https://drive.google.com/uc?export=download&id=1e6uJmgDO_nRoeV6NUaBOUDbJ30Oru5Xs"
+    id: "1e6uJmgDO_nRoeV6NUaBOUDbJ30Oru5Xs"
   },
+
   {
     name: "A Special Wish BABA",
-    src: "https://drive.google.com/uc?export=download&id=110ejvjTipo1BDIJJJI9z4py_jeYEFKpk"
+    id: "110ejvjTipo1BDIJJJI9z4py_jeYEFKpk"
   },
+
   {
     name: "A Special Wish MAAA",
-    src: "https://drive.google.com/uc?export=download&id=1I6sLzE93PPw0It69RzuJZAr2_kIESE2Z"
+    id: "1I6sLzE93PPw0It69RzuJZAr2_kIESE2Z"
   },
+
   {
     name: "A Special Wish MA",
-    src: "https://drive.google.com/uc?export=download&id=1EAO-_Tan-2GKNrdCTmZ2ww1GIGacYMxd"
+    id: "1EAO-_Tan-2GKNrdCTmZ2ww1GIGacYMxd"
   },
+
   {
     name: "A Special Wish BOUDI",
-    src: "https://drive.google.com/uc?export=download&id=1RPiC__hKwew0GfwTIEhr1qB_2Ae0_0GC"
+    id: "1RPiC__hKwew0GfwTIEhr1qB_2Ae0_0GC"
   },
+
   {
     name: "A Special Wish DIDI",
-    src: "https://drive.google.com/uc?export=download&id=1tsP295e3F3dqMCxJp7GLIA16HOTW-mtK"
+    id: "1tsP295e3F3dqMCxJp7GLIA16HOTW-mtK"
   },
+
   {
     name: "A Special Wish JAMAIBABU",
-    src: "https://drive.google.com/uc?export=download&id=1sv1ecLs4by1nlOHo1NIhwFieN3AFvaBD"
+    id: "1sv1ecLs4by1nlOHo1NIhwFieN3AFvaBD"
   },
+
   {
     name: "A Special Wish BHAII",
-    src: "https://drive.google.com/uc?export=download&id=1Si9e5nGapkGr_rYQxBqyNcETjKTWLpXb"
+    id: "1Si9e5nGapkGr_rYQxBqyNcETjKTWLpXb"
   },
+
   {
     name: "A Special Wish RUCHI",
-    src: "https://drive.google.com/uc?export=download&id=1R5pg-eReFof2bEePDlncxWG_r7fEMuKG"
+    id: "1R5pg-eReFof2bEePDlncxWG_r7fEMuKG"
   },
+
   {
     name: "A Special Wish SONAI",
-    src: "https://drive.google.com/uc?export=download&id=1uk-zXE0CXBfjoKFtRwN32G6oZks7cdjF"
+    id: "1uk-zXE0CXBfjoKFtRwN32G6oZks7cdjF"
   }
+
 ];
 
 let currentVideo = 0;
-const player = document.getElementById("videoPlayer");
+
+const videoFrame =
+  document.getElementById("videoFrame");
+
+
+// SHOW ONE SECTION AT A TIME
 
 function show(id) {
-  document.querySelectorAll("section").forEach(s =>
-    s.classList.add("hidden")
-  );
+
+  document.querySelectorAll("section").forEach(section => {
+    section.classList.add("hidden");
+  });
+
   document.getElementById(id).classList.remove("hidden");
+
 }
+
+
+// START SURPRISE
 
 function startSurprise() {
+
+  currentVideo = 0;
+
   show("videos");
+
   playVideo();
+
 }
 
+
+// PLAY GOOGLE DRIVE VIDEO
+
 function playVideo() {
+
   const item = videoList[currentVideo];
 
-  document.getElementById("personName").textContent = item.name;
+  document.getElementById("personName").textContent =
+    item.name;
+
   document.getElementById("videoCount").textContent =
     `Video ${currentVideo + 1} of ${videoList.length}`;
 
   document.getElementById("progressBar").style.width =
     ((currentVideo + 1) / videoList.length * 100) + "%";
 
-  player.src = item.src;
-  player.load();
-  player.play().catch(() => {
-    document.getElementById("personName").textContent =
-      item.name + " — Press Play to watch";
-  });
+  videoFrame.src =
+    `https://drive.google.com/file/d/${item.id}/preview`;
+
 }
 
-player.addEventListener("ended", nextVideo);
+
+// NEXT VIDEO
 
 function nextVideo() {
+
   if (currentVideo < videoList.length - 1) {
+
     currentVideo++;
+
     playVideo();
+
   } else {
-    player.pause();
-    player.removeAttribute("src");
+
+    videoFrame.src = "about:blank";
+
     startCelebration();
+
   }
+
 }
+
+
+// BIRTHDAY CELEBRATION
 
 function startCelebration() {
+
   show("celebration");
-  const song = document.getElementById("birthdaySong");
+
+  const song =
+    document.getElementById("birthdaySong");
+
   song.currentTime = 0;
-  song.play().catch(() => {});
+
+  song.play().catch(() => {
+    console.log("Song could not autoplay.");
+  });
+
 }
 
+
+// BLOW CANDLE
+
 function blowOut() {
-  document.getElementById("flame").style.display = "none";
-  document.querySelector("#celebration h2").textContent =
+
+  document.getElementById("flame").style.display =
+    "none";
+
+  document.getElementById("wishHeading").textContent =
     "Your Wish Has Been Made! ✨";
 
-  const song = document.getElementById("birthdaySong");
+  const song =
+    document.getElementById("birthdaySong");
+
   song.pause();
 
   show("final");
+
 }
 
+
+// MICROPHONE DETECTION
+
 async function startMicrophone() {
+
+  if (!navigator.mediaDevices ||
+      !navigator.mediaDevices.getUserMedia) {
+
+    alert("Microphone unavailable. Please use TAP TO BLOW.");
+
+    return;
+
+  }
+
+  let stream;
+  let audioContext;
+
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({
+
+    stream = await navigator.mediaDevices.getUserMedia({
       audio: true
     });
 
-    const audioContext = new AudioContext();
+    audioContext = new AudioContext();
+
+    await audioContext.resume();
+
     const analyser = audioContext.createAnalyser();
-    const source = audioContext.createMediaStreamSource(stream);
+
+    const source =
+      audioContext.createMediaStreamSource(stream);
 
     source.connect(analyser);
+
     analyser.fftSize = 512;
 
-    const data = new Uint8Array(analyser.frequencyBinCount);
+    const data =
+      new Uint8Array(analyser.frequencyBinCount);
+
     let blowing = 0;
 
     function detectBlow() {
+
       analyser.getByteTimeDomainData(data);
 
       let volume = 0;
+
       for (let i = 0; i < data.length; i++) {
+
         volume += Math.abs(data[i] - 128);
+
       }
+
       volume /= data.length;
 
-      if (volume > 17) blowing++;
-      else blowing = 0;
+      if (volume > 17) {
+
+        blowing++;
+
+      } else {
+
+        blowing = 0;
+
+      }
 
       if (blowing >= 5) {
-        stream.getTracks().forEach(track => track.stop());
+
+        stream.getTracks().forEach(track => {
+          track.stop();
+        });
+
         audioContext.close();
+
         blowOut();
+
         return;
+
       }
 
       requestAnimationFrame(detectBlow);
+
     }
 
     detectBlow();
 
   } catch (error) {
+
+    if (stream) {
+      stream.getTracks().forEach(track => track.stop());
+    }
+
+    if (audioContext) {
+      audioContext.close();
+    }
+
     alert("Microphone unavailable. Please use TAP TO BLOW.");
+
   }
+
 }
+
 </script>
 
 </body>
