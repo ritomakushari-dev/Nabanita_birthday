@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>A Little World of Nabanita</title>
 
 <style>
@@ -66,6 +68,10 @@ button.secondary {
   color: #705a39;
 }
 
+button:disabled {
+  opacity: .5;
+}
+
 .ornament {
   color: #c9a66a;
   font-size: 27px;
@@ -84,7 +90,6 @@ button.secondary {
 
 #videoFrame {
   width: 100%;
-  max-width: 480px;
   height: 280px;
   border: none;
   border-radius: 14px;
@@ -94,11 +99,10 @@ button.secondary {
 
 .progress {
   width: 100%;
-  max-width: 480px;
   height: 5px;
   background: #eadfc9;
   border-radius: 10px;
-  margin: 15px;
+  margin: 15px 0;
   overflow: hidden;
 }
 
@@ -109,7 +113,7 @@ button.secondary {
   transition: width .4s;
 }
 
-#videoHelp {
+.smallText {
   font-size: 13px;
   color: #9a8463;
 }
@@ -244,7 +248,7 @@ footer {
 </section>
 
 
-<!-- FAMILY VIDEO SECTION -->
+<!-- FAMILY VIDEOS -->
 
 <section id="videos" class="hidden">
 
@@ -271,11 +275,15 @@ footer {
 
     <p id="videoCount">Video 1 of 10</p>
 
-    <p id="videoHelp">
-      Enjoy this special message. Press NEXT WISH after watching.
+    <p class="smallText">
+      Enjoy this special message.
+      Press NEXT WISH after watching.
     </p>
 
-    <button class="secondary" onclick="nextVideo()">
+    <button
+      class="secondary"
+      id="nextButton"
+      onclick="nextVideo()">
       NEXT WISH →
     </button>
 
@@ -297,13 +305,9 @@ footer {
   <div class="cake">
 
     <div class="plate"></div>
-
     <div class="cakeBody"></div>
-
     <div class="icing"></div>
-
     <div class="candle"></div>
-
     <div class="flame" id="flame"></div>
 
   </div>
@@ -322,6 +326,10 @@ footer {
   <button class="secondary" onclick="blowOut()">
     TAP TO BLOW
   </button>
+
+  <p class="smallText">
+    Allow microphone permission to try blowing the candle.
+  </p>
 
   <audio id="birthdaySong" src="music/birthday.mp3"></audio>
 
@@ -396,48 +404,50 @@ footer {
 
 <script>
 
-// ALL 10 FAMILY VIDEOS
+// ==================================
+// FAMILY VIDEO LIST - 10 VIDEOS
+// ==================================
 
 const videoList = [
 
   {
     name: "A Special Wish BABAAA",
-    id: "1e6uJmgDO_nRoeV6NUaBOUDbJ30Oru5Xs"
-  },
-
-  {
-    name: "A Special Wish BABA",
     id: "110ejvjTipo1BDIJJJI9z4py_jeYEFKpk"
   },
 
   {
+    name: "A Special Wish BABA",
+    id: "1SKWZwntIXgIaMndt3qm3rgrRa_vj1DAH"
+  },
+
+  {
     name: "A Special Wish MAAA",
-    id: "1I6sLzE93PPw0It69RzuJZAr2_kIESE2Z"
+    id: "1Si9e5nGapkGr_rYQxBqyNcETjKTWLpXb"
   },
 
   {
     name: "A Special Wish MA",
-    id: "1EAO-_Tan-2GKNrdCTmZ2ww1GIGacYMxd"
-  },
-
-  {
-    name: "A Special Wish BOUDI",
-    id: "1RPiC__hKwew0GfwTIEhr1qB_2Ae0_0GC"
-  },
-
-  {
-    name: "A Special Wish DIDI",
-    id: "1tsP295e3F3dqMCxJp7GLIA16HOTW-mtK"
-  },
-
-  {
-    name: "A Special Wish JAMAIBABU",
-    id: "1sv1ecLs4by1nlOHo1NIhwFieN3AFvaBD"
+    id: "1GWr1-u5Z1y5V8ZKcQu_YD7iohMtQWSjp"
   },
 
   {
     name: "A Special Wish BHAII",
-    id: "1Si9e5nGapkGr_rYQxBqyNcETjKTWLpXb"
+    id: "1I6sLzE93PPw0It69RzuJZAr2_kIESE2Z"
+  },
+
+  {
+    name: "A Special Wish BOUDI",
+    id: "1EAO-_Tan-2GKNrdCTmZ2ww1GIGacYMxd"
+  },
+
+  {
+    name: "A Special Wish DIDII",
+    id: "1RPiC__hKwew0GfwTIEhr1qB_2Ae0_0GC"
+  },
+
+  {
+    name: "A Special Wish JAMAIBABU",
+    id: "1tsP295e3F3dqMCxJp7GLIA16HOTW-mtK"
   },
 
   {
@@ -452,13 +462,23 @@ const videoList = [
 
 ];
 
+
+// ==================================
+// VARIABLES
+// ==================================
+
 let currentVideo = 0;
+let microphoneStream = null;
+let audioContext = null;
+let microphoneAnimation = null;
 
 const videoFrame =
   document.getElementById("videoFrame");
 
 
-// SHOW ONE SECTION AT A TIME
+// ==================================
+// SHOW SECTION
+// ==================================
 
 function show(id) {
 
@@ -471,7 +491,9 @@ function show(id) {
 }
 
 
+// ==================================
 // START SURPRISE
+// ==================================
 
 function startSurprise() {
 
@@ -484,7 +506,9 @@ function startSurprise() {
 }
 
 
-// PLAY GOOGLE DRIVE VIDEO
+// ==================================
+// PLAY GOOGLE DRIVE PREVIEW
+// ==================================
 
 function playVideo() {
 
@@ -502,10 +526,17 @@ function playVideo() {
   videoFrame.src =
     `https://drive.google.com/file/d/${item.id}/preview`;
 
+  document.getElementById("nextButton").textContent =
+    currentVideo === videoList.length - 1
+      ? "FINISH & CELEBRATE 🎂"
+      : "NEXT WISH →";
+
 }
 
 
+// ==================================
 // NEXT VIDEO
+// ==================================
 
 function nextVideo() {
 
@@ -526,7 +557,9 @@ function nextVideo() {
 }
 
 
-// BIRTHDAY CELEBRATION
+// ==================================
+// START BIRTHDAY CELEBRATION
+// ==================================
 
 function startCelebration() {
 
@@ -538,15 +571,46 @@ function startCelebration() {
   song.currentTime = 0;
 
   song.play().catch(() => {
-    console.log("Song could not autoplay.");
+    console.log("Birthday song could not autoplay.");
   });
 
 }
 
 
-// BLOW CANDLE
+// ==================================
+// STOP MICROPHONE
+// ==================================
+
+function stopMicrophone() {
+
+  if (microphoneAnimation !== null) {
+    cancelAnimationFrame(microphoneAnimation);
+    microphoneAnimation = null;
+  }
+
+  if (microphoneStream) {
+    microphoneStream.getTracks().forEach(track => {
+      track.stop();
+    });
+    microphoneStream = null;
+  }
+
+  if (audioContext && audioContext.state !== "closed") {
+    audioContext.close();
+  }
+
+  audioContext = null;
+
+}
+
+
+// ==================================
+// BLOW OUT CANDLE
+// ==================================
 
 function blowOut() {
+
+  stopMicrophone();
 
   document.getElementById("flame").style.display =
     "none";
@@ -564,7 +628,9 @@ function blowOut() {
 }
 
 
-// MICROPHONE DETECTION
+// ==================================
+// MICROPHONE BLOW DETECTION
+// ==================================
 
 async function startMicrophone() {
 
@@ -577,14 +643,12 @@ async function startMicrophone() {
 
   }
 
-  let stream;
-  let audioContext;
-
   try {
 
-    stream = await navigator.mediaDevices.getUserMedia({
-      audio: true
-    });
+    microphoneStream =
+      await navigator.mediaDevices.getUserMedia({
+        audio: true
+      });
 
     audioContext = new AudioContext();
 
@@ -593,7 +657,7 @@ async function startMicrophone() {
     const analyser = audioContext.createAnalyser();
 
     const source =
-      audioContext.createMediaStreamSource(stream);
+      audioContext.createMediaStreamSource(microphoneStream);
 
     source.connect(analyser);
 
@@ -605,6 +669,8 @@ async function startMicrophone() {
     let blowing = 0;
 
     function detectBlow() {
+
+      if (!microphoneStream) return;
 
       analyser.getByteTimeDomainData(data);
 
@@ -619,22 +685,12 @@ async function startMicrophone() {
       volume /= data.length;
 
       if (volume > 17) {
-
         blowing++;
-
       } else {
-
         blowing = 0;
-
       }
 
       if (blowing >= 5) {
-
-        stream.getTracks().forEach(track => {
-          track.stop();
-        });
-
-        audioContext.close();
 
         blowOut();
 
@@ -642,7 +698,8 @@ async function startMicrophone() {
 
       }
 
-      requestAnimationFrame(detectBlow);
+      microphoneAnimation =
+        requestAnimationFrame(detectBlow);
 
     }
 
@@ -650,13 +707,7 @@ async function startMicrophone() {
 
   } catch (error) {
 
-    if (stream) {
-      stream.getTracks().forEach(track => track.stop());
-    }
-
-    if (audioContext) {
-      audioContext.close();
-    }
+    stopMicrophone();
 
     alert("Microphone unavailable. Please use TAP TO BLOW.");
 
